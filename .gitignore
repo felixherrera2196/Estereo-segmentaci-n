@@ -1,16 +1,7 @@
-# Datos y resultados (pesan mucho)
-datos/
 salidas/
-runs/
 *.svo
 *.svo2
 *.pt
 *.engine
 *.onnx
-*.npz
-
-# Python
 __pycache__/
-*.pyc
-.venv/
-venv/
