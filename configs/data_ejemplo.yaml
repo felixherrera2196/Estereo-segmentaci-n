@@ -1,0 +1,11 @@
+# Ejemplo de data.yaml (el que exporta Roboflow se parece a esto).
+# Ajusta las rutas a donde descomprimiste tu dataset.
+path: datos/dataset
+train: train/images
+val: valid/images
+test: test/images
+
+names:
+  0: hojarasca
+  1: maleza
+  2: tronco_rama
