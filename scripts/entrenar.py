@@ -1,7 +1,7 @@
-"""Parte 4. Entrena YOLO11-seg con el dataset exportado de Roboflow.
+"""Parte 7. Entrena YOLO11-seg con el dataset exportado de Roboflow.
 
 Uso:
-    python scripts/03_entrenar.py --data datos/dataset/data.yaml
+    python scripts/entrenar.py --data datos/dataset/data.yaml
 
 Los resultados quedan en runs/segment/<nombre>/ ; el mejor modelo es
 runs/segment/<nombre>/weights/best.pt

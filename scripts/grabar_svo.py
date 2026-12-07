@@ -1,7 +1,7 @@
-"""Parte 1. Graba un recorrido con la ZED 2i en formato SVO2.
+"""Parte 3. Graba un recorrido con la ZED 2i en formato SVO2.
 
 Uso:
-    python scripts/01_grabar_svo.py --salida datos/svo/recorrido1.svo2
+    python scripts/grabar_svo.py --salida datos/svo/recorrido1.svo2
 
 Presiona Ctrl+C para terminar la grabación.
 El SVO2 guarda imagen estéreo + IMU, así que después puedes calcular

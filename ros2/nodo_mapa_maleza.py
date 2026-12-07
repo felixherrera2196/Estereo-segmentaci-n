@@ -1,4 +1,4 @@
-"""Parte 8. Nodo de ROS 2 que hace todo el proceso en línea.
+"""Parte 6. Nodo de ROS 2 que hace todo el proceso en línea.
 
 Lee la ZED (en vivo o un SVO), segmenta, ubica en 3D y publica:
   /mapa_maleza      nav_msgs/OccupancyGrid  (0..100 = % de maleza, -1 = sin datos)

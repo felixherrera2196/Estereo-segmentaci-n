@@ -2,4 +2,4 @@ ultralytics>=8.3
 opencv-python
 numpy
 matplotlib
-# pyzed se instala con el script get_python_api.py del ZED SDK (ver docs/00_instalacion.md)
+# pyzed se instala con el script get_python_api.py del ZED SDK (ver docs/00_preparar_entorno.md)

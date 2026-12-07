@@ -1,7 +1,7 @@
-"""Parte 7. Crea el mapa de cobertura de maleza a partir de los puntos 3D.
+"""Parte 5. Crea el mapa de cobertura de maleza a partir de los puntos 3D.
 
 Uso:
-    python scripts/06_crear_mapa.py --puntos salidas/recorrido1_puntos.npz \
+    python scripts/crear_mapa.py --puntos salidas/recorrido1_puntos.npz \
         --celda 0.25 --salida salidas/mapa_recorrido1
 
 Genera:
@@ -24,7 +24,7 @@ from estereo_seg.mapa import MapaCobertura  # noqa: E402
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--puntos", required=True, help=".npz generado en la parte 6")
+    ap.add_argument("--puntos", required=True, help=".npz generado en la parte 4 (ubicar_3d.py)")
     ap.add_argument("--celda", type=float, default=0.25, help="Tamaño de celda (m)")
     ap.add_argument("--min-obs", type=int, default=20,
                     help="Observaciones mínimas para confiar en una celda")

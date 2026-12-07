@@ -55,6 +55,9 @@ class LectorZED:
     def __init__(self, zed, mundo=True):
         self.zed = zed
         self.mundo = mundo
+        self.tracking = zed.is_positional_tracking_enabled()
+        if mundo and not self.tracking:
+            raise RuntimeError("mundo=True necesita abrir la ZED con tracking=True")
         self.rt = sl.RuntimeParameters()
         if mundo:
             self.rt.measure3D_reference_frame = sl.REFERENCE_FRAME.WORLD
@@ -77,7 +80,7 @@ class LectorZED:
 
         tracking_ok = True
         posicion = np.zeros(3, np.float32)
-        if self.mundo:
+        if self.tracking:
             estado = self.zed.get_position(self._pose, sl.REFERENCE_FRAME.WORLD)
             tracking_ok = estado == sl.POSITIONAL_TRACKING_STATE.OK
             posicion = np.array(

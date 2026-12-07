@@ -1,7 +1,7 @@
-"""Parte 6. Segmenta un SVO completo y ubica cada píxel en el mundo (3D).
+"""Parte 4. Segmenta un SVO completo y ubica cada píxel en el mundo (3D).
 
 Uso:
-    python scripts/05_ubicar_3d.py --svo datos/svo/recorrido1.svo2 \
+    python scripts/ubicar_3d.py --svo datos/svo/recorrido1.svo2 \
         --pesos runs/segment/maleza/weights/best.pt \
         --altura-camara 0.60 --salida salidas/recorrido1_puntos.npz
 
@@ -11,7 +11,7 @@ Guarda un .npz con:
   cuadro   (N,)    número de cuadro de cada punto
   trayectoria (M, 3) posición de la cámara en cada cuadro procesado
 
-Separar este paso del mapa (parte 7) permite probar distintos tamaños de
+Separar este paso del mapa (parte 5) permite probar distintos tamaños de
 celda sin volver a correr la segmentación.
 """
 import argparse

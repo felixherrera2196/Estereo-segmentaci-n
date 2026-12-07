@@ -1,8 +1,8 @@
-"""Genera puntos 3D falsos para probar la parte 7 (mapa) sin cámara ni modelo.
+"""Genera puntos 3D falsos para probar la parte 5 (mapa) sin cámara ni modelo.
 
 Uso:
     python tests/ejemplo_sintetico.py
-    python scripts/06_crear_mapa.py --puntos salidas/sintetico_puntos.npz --salida salidas/mapa_sintetico
+    python scripts/crear_mapa.py --puntos salidas/sintetico_puntos.npz --salida salidas/mapa_sintetico
 
 Simula una cámara que avanza 4 m en línea recta viendo una franja de suelo
 con una mancha de maleza densa al inicio y poca maleza al final.

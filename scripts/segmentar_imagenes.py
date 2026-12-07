@@ -1,7 +1,7 @@
-"""Parte 5. Prueba el modelo sobre una carpeta de imágenes.
+"""Parte 7. Prueba el modelo sobre una carpeta de imágenes.
 
 Uso:
-    python scripts/04_segmentar_imagenes.py --pesos runs/segment/maleza/weights/best.pt \
+    python scripts/segmentar_imagenes.py --pesos runs/segment/maleza/weights/best.pt \
         --imagenes datos/imagenes/prueba --salida salidas/segmentacion
 
 Genera:

@@ -6,10 +6,13 @@ Para cada objeto muestra su clase, su distancia a la cámara y su posición
 X, Y, Z en metros.
 
 Uso (con la ZED 2i conectada):
-    python scripts/00_prueba_en_vivo.py
+    python scripts/segmentar_en_vivo.py
 
 Con un SVO grabado:
-    python scripts/00_prueba_en_vivo.py --svo datos/svo/lab1.svo2
+    python scripts/segmentar_en_vivo.py --svo datos/svo/lab1.svo2
+
+Con seguimiento de posición (muestra dónde está la cámara):
+    python scripts/segmentar_en_vivo.py --tracking
 
 Teclas:  q = salir,  g = guardar captura en salidas/capturas/
 """
@@ -45,10 +48,12 @@ def main():
                     help="Modelo COCO; se descarga solo la primera vez")
     ap.add_argument("--svo", default="", help="Opcional: usar un SVO en vez de la cámara")
     ap.add_argument("--conf", type=float, default=0.4)
+    ap.add_argument("--tracking", action="store_true",
+                    help="Activar seguimiento de posición y mostrar la posición de la cámara")
     args = ap.parse_args()
 
     modelo = YOLO(args.pesos)
-    zed = abrir_zed(svo=args.svo or None, tracking=False)
+    zed = abrir_zed(svo=args.svo or None, tracking=args.tracking)
     lector = LectorZED(zed, mundo=False)  # coordenadas respecto a la cámara
     os.makedirs("salidas/capturas", exist_ok=True)
     print("Presiona q para salir, g para guardar captura.")
@@ -97,6 +102,11 @@ def main():
         t_prev = t
         cv2.putText(vista, f"{fps:.1f} fps", (10, 25),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 255), 2)
+        if args.tracking:
+            cx, cy, cz = dato["posicion_camara"]
+            estado = "OK" if dato["tracking_ok"] else "buscando..."
+            cv2.putText(vista, f"camara x={cx:.2f} y={cy:.2f} z={cz:.2f} m  [{estado}]",
+                        (10, 55), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 255), 2)
 
         cv2.imshow("ZED 2i + YOLO11-seg", vista)
         tecla = cv2.waitKey(1) & 0xFF

@@ -1,7 +1,7 @@
-"""Parte 2. Extrae imágenes de un SVO para etiquetarlas en Roboflow.
+"""Parte 7. Extrae imágenes de un SVO para etiquetarlas en Roboflow.
 
 Uso:
-    python scripts/02_extraer_imagenes.py --svo datos/svo/recorrido1.svo2 \
+    python scripts/extraer_imagenes.py --svo datos/svo/recorrido1.svo2 \
         --salida datos/imagenes/recorrido1 --cada 15
 
 --cada 15 -> guarda 1 de cada 15 cuadros (a 15 fps = 1 imagen por segundo),
