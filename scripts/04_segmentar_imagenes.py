@@ -16,7 +16,8 @@ import sys
 import cv2
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from estereo_seg.segmentacion import Segmentador, cobertura_en_imagen, dibujar  # noqa: E402
+from estereo_seg.segmentacion import (  # noqa: E402
+    Segmentador, cobertura_en_imagen, dibujar, leer_objetivo)
 
 
 def main():
@@ -25,10 +26,12 @@ def main():
     ap.add_argument("--imagenes", required=True)
     ap.add_argument("--salida", required=True)
     ap.add_argument("--conf", type=float, default=0.25)
+    ap.add_argument("--objetivo", default="",
+                    help='Clases a pintar con un modelo COCO, p. ej. "chair" (vacío = maleza)')
     args = ap.parse_args()
 
     os.makedirs(args.salida, exist_ok=True)
-    seg = Segmentador(args.pesos, conf=args.conf)
+    seg = Segmentador(args.pesos, conf=args.conf, objetivo=leer_objetivo(args.objetivo))
 
     rutas = sorted(glob.glob(os.path.join(args.imagenes, "*.jpg"))
                    + glob.glob(os.path.join(args.imagenes, "*.png")))

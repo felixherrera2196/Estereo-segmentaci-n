@@ -28,7 +28,7 @@ from sensor_msgs.msg import Image
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from estereo_seg.mapa import MapaCobertura  # noqa: E402
 from estereo_seg.proyeccion import filtrar_por_altura, puntos_etiquetados  # noqa: E402
-from estereo_seg.segmentacion import Segmentador, dibujar  # noqa: E402
+from estereo_seg.segmentacion import Segmentador, dibujar, leer_objetivo  # noqa: E402
 from estereo_seg.zed_io import LectorZED, abrir_zed  # noqa: E402
 
 
@@ -44,12 +44,14 @@ class NodoMapaMaleza(Node):
         self.declare_parameter("dist_max", 3.0)
         self.declare_parameter("min_obs", 20)
         self.declare_parameter("frame_id", "zed_mundo")
+        self.declare_parameter("alto_max", 1.0)
+        self.declare_parameter("objetivo", "")  # p. ej. "chair" con un modelo COCO
 
         p = lambda n: self.get_parameter(n).value  # noqa: E731
         if not p("pesos"):
             raise RuntimeError("Falta el parámetro 'pesos'")
 
-        self.seg = Segmentador(p("pesos"))
+        self.seg = Segmentador(p("pesos"), objetivo=leer_objetivo(p("objetivo")))
         self.zed = abrir_zed(svo=p("svo") or None, tracking=True)
         self.lector = LectorZED(self.zed, mundo=True)
         self.mapa = MapaCobertura(tam_celda=p("celda"))
@@ -57,6 +59,7 @@ class NodoMapaMaleza(Node):
         self.cada, self.paso = int(p("cada")), int(p("paso"))
         self.dist_max, self.min_obs = float(p("dist_max")), int(p("min_obs"))
         self.frame_id = p("frame_id")
+        self.alto_max = float(p("alto_max"))
 
         self.pub_mapa = self.create_publisher(OccupancyGrid, "mapa_maleza", 1)
         self.pub_vista = self.create_publisher(Image, "maleza/vista", 1)
@@ -76,7 +79,7 @@ class NodoMapaMaleza(Node):
         etiquetas = self.seg.segmentar(dato["bgr"])
         pts, cls = puntos_etiquetados(dato["xyz"], dato["profundidad"], etiquetas,
                                       paso=self.paso, dist_max=self.dist_max)
-        pts, cls = filtrar_por_altura(pts, cls, self.z_suelo)
+        pts, cls = filtrar_por_altura(pts, cls, self.z_suelo, alto_max=self.alto_max)
         self.mapa.agregar(pts, cls)
         self.procesados += 1
 

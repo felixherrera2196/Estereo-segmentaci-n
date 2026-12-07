@@ -23,7 +23,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from estereo_seg.proyeccion import filtrar_por_altura, puntos_etiquetados  # noqa: E402
-from estereo_seg.segmentacion import Segmentador, dibujar  # noqa: E402
+from estereo_seg.segmentacion import Segmentador, dibujar, leer_objetivo  # noqa: E402
 from estereo_seg.zed_io import LectorZED, abrir_zed  # noqa: E402
 
 
@@ -41,6 +41,8 @@ def main():
                     help="Altura máxima de maleza sobre el suelo (m)")
     ap.add_argument("--vistas", type=int, default=50,
                     help="Guardar 1 imagen de revisión cada N cuadros procesados (0 = no)")
+    ap.add_argument("--objetivo", default="",
+                    help='Clases a mapear con un modelo COCO, p. ej. "chair" (vacío = maleza)')
     args = ap.parse_args()
 
     salida_dir = os.path.dirname(os.path.abspath(args.salida))
@@ -49,7 +51,7 @@ def main():
     if args.vistas:
         os.makedirs(dir_vistas, exist_ok=True)
 
-    seg = Segmentador(args.pesos)
+    seg = Segmentador(args.pesos, objetivo=leer_objetivo(args.objetivo))
     zed = abrir_zed(svo=args.svo, tracking=True)
     lector = LectorZED(zed, mundo=True)
     z_suelo = -args.altura_camara

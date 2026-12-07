@@ -29,21 +29,43 @@ def _normalizar(nombre):
     return nombre.strip().lower().replace(" ", "_").replace("/", "_").replace("-", "_")
 
 
+def leer_objetivo(texto):
+    """Convierte "chair,potted plant" en ["chair", "potted_plant"] (o None si está vacío)."""
+    if not texto:
+        return None
+    return [_normalizar(t) for t in texto.split(",") if t.strip()]
+
+
 class Segmentador:
-    def __init__(self, pesos, conf=0.25, imgsz=1024, device=None):
+    """Segmenta una imagen y devuelve el mapa de etiquetas.
+
+    objetivo: lista de nombres de clase del modelo que se tratarán como la
+              clase de interés (código 1). Sirve para practicar con el modelo
+              preentrenado de COCO, por ejemplo objetivo=["chair"].
+              Si es None, se usan las clases de maleza del proyecto.
+    """
+
+    def __init__(self, pesos, conf=0.25, imgsz=1024, device=None, objetivo=None):
         self.modelo = YOLO(pesos)
         self.conf = conf
         self.imgsz = imgsz
         self.device = device
 
+        if objetivo:
+            tabla = {_normalizar(n): MALEZA for n in objetivo}
+        else:
+            tabla = _NOMBRE_A_CODIGO
+
         self.indice_a_codigo = {}
         for idx, nombre in self.modelo.names.items():
-            codigo = _NOMBRE_A_CODIGO.get(_normalizar(nombre))
+            codigo = tabla.get(_normalizar(nombre))
             if codigo is not None:
                 self.indice_a_codigo[int(idx)] = codigo
         if MALEZA not in self.indice_a_codigo.values():
+            buscadas = objetivo or ["maleza"]
             raise ValueError(
-                f"El modelo no tiene una clase 'maleza'. Clases encontradas: {self.modelo.names}")
+                f"El modelo no tiene ninguna de estas clases: {buscadas}. "
+                f"Clases del modelo: {list(self.modelo.names.values())}")
 
     def segmentar(self, bgr):
         """Devuelve el mapa de etiquetas (alto, ancho) uint8."""

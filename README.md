@@ -31,10 +31,22 @@ ZED 2i ──► grabación .svo2 ──► imágenes ──► etiquetado (Robo
 | 2 | `hojarasca` | Hojas secas y ramitas caídas |
 | 3 | `tronco_rama` | Tronco y ramas bajas del árbol |
 
+## Empieza aquí: modo laboratorio
+
+¿Solo tienes la laptop y la ZED 2i? Practica todo el sistema con sillas,
+mochilas o plantas en maceta usando un modelo ya entrenado, sin etiquetar nada:
+
+**[Modo laboratorio](docs/laboratorio.md)** → `scripts/00_prueba_en_vivo.py`
+
+```bash
+python scripts/00_prueba_en_vivo.py        # segmentación + distancia en vivo
+```
+
 ## Tutorial
 
 | Parte | Tema | Script |
 |---|---|---|
+| [Lab](docs/laboratorio.md) | Modo laboratorio con objetos comunes (sin entrenar) | `scripts/00_prueba_en_vivo.py` |
 | [0](docs/00_instalacion.md) | Instalación | — |
 | [1](docs/01_grabar.md) | Grabar recorridos con la ZED 2i | `scripts/01_grabar_svo.py` |
 | [2](docs/02_extraer_imagenes.md) | Extraer imágenes para etiquetar | `scripts/02_extraer_imagenes.py` |
