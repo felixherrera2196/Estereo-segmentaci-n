@@ -1,5 +1,7 @@
 # Estéreo-segmentación con la ZED 2i — prueba rápida
 
+> 📄 **Plan de la tesis:** [PLAN_DE_TESIS.md](PLAN_DE_TESIS.md)
+
 La prueba más sencilla posible de la idea de la tesis, usando **solo la laptop y la ZED 2i en el laboratorio**:
 
 1. **Segmentar** objetos con YOLO26-seg (modelo ya entrenado, no hay que etiquetar nada).
