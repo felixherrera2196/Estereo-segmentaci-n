@@ -10,11 +10,12 @@ Felix Alejandro Herrera Atilano · Diciembre de 2026 · Documento de trabajo par
 
 Se propone desarrollar y validar un sistema de visión, montado en un robot terrestre, que detecte la maleza en la banda bajo la copa de los naranjos y genere un **mapa de cobertura de maleza** (porcentaje de maleza por celda del terreno). El sistema combina segmentación con aprendizaje profundo y la profundidad de una cámara estéreo ZED 2i, y se ejecuta en una tarjeta embebida NVIDIA Jetson Thor.
 
-La tesis se organiza en **tres artículos** que forman una cadena:
+La tesis se organiza en **cuatro artículos** que forman una cadena:
 
-1. **Ver la maleza:** dataset y comparación de modelos de segmentación.
-2. **Ubicarla:** sistema de mapeo validado contra mediciones en campo.
-3. **Actuar sobre ella:** estimación del ahorro de herbicida con aspersión selectiva guiada por el mapa.
+1. **Los datos:** dataset público de imágenes RGB-D de maleza bajo la copa (artículo de datos).
+2. **Ver la maleza:** comparación de modelos de segmentación con ese dataset.
+3. **Ubicarla:** sistema de mapeo validado contra mediciones en campo.
+4. **Actuar sobre ella:** estimación del ahorro de herbicida con aspersión selectiva guiada por el mapa.
 
 El alcance es el **sistema de visión**. La construcción y el control del robot no forman parte de la tesis; se asume que la posición del robot en el campo es conocida.
 
@@ -105,18 +106,29 @@ ZED 2i ──► segmentación por píxel ──► puntos 3D de la maleza ─�
 
 ## 9. Artículos
 
-### Artículo 1. Dataset y segmentación
+Los artículos 1 y 2 salen del mismo trabajo pero son de tipo distinto: el 1 es un **artículo de datos**, que solo describe el dataset y cómo se obtuvo; el 2 es un **artículo de investigación** que usa ese dataset para responder una pregunta y lo cita. Por eso no se enciman.
 
-*Dataset RGB-D terrestre para la segmentación de maleza bajo la copa en huertas de naranjo*
+### Artículo 1. Dataset (artículo de datos)
 
-- **Pregunta:** ¿qué tan bien segmentan los modelos actuales la maleza bajo la copa, y cómo les afecta la luz?
-- **Datos:** al menos 2 huertas de Tamaulipas, 2 temporadas (lluvias y secas), sol y sombra; unas 1000 imágenes etiquetadas con su profundidad y posición.
-- **Métodos:** YOLO26-seg, YOLO26-sem y SegFormer.
-- **Métricas:** IoU de la clase maleza, mIoU, resultados por condición de luz y por distancia, velocidad (fps).
-- **Aportación:** primer dataset terrestre RGB-D bajo la copa de cítricos, público, con benchmark y análisis de iluminación.
-- **Revista objetivo:** *Data in Brief* o *Smart Agricultural Technology*.
+*Dataset RGB-D terrestre de maleza bajo la copa en huertas de naranjo de Tamaulipas*
 
-### Artículo 2. Sistema de mapeo
+- **Contenido:** cómo se capturaron las imágenes (equipo, altura y ángulo de la cámara, huertas, fechas, condiciones de luz), protocolo de etiquetado, clases, número de imágenes por clase y condición, formato de los archivos (imagen, profundidad, posición, etiquetas) y dónde se descargan.
+- **Datos:** al menos 2 huertas de Tamaulipas, 2 temporadas (lluvias y secas), sol y sombra; unas 1000 imágenes etiquetadas por píxel con su profundidad y posición.
+- **Análisis:** mínimo; solo estadísticas descriptivas del dataset, como lo pide este tipo de revista.
+- **Aportación:** primer dataset terrestre RGB-D bajo la copa de cítricos, de acceso público.
+- **Revista objetivo:** *Data in Brief* (contempla enviarse junto con un artículo de investigación; revisar sus instrucciones para autores).
+
+### Artículo 2. Comparación de segmentadores
+
+*Segmentación de maleza bajo la copa del naranjo: comparación de modelos y efecto de la iluminación*
+
+- **Pregunta:** ¿qué tan bien segmentan los modelos actuales la maleza bajo la copa, y cómo les afectan la luz y la distancia?
+- **Métodos:** segmentación por instancias (YOLO26-seg) contra semántica (YOLO26-sem, SegFormer), con división de datos por hilera y fecha.
+- **Métricas:** IoU de la clase maleza, mIoU, resultados por condición de luz (sol contra sombra) y por distancia, velocidad (fps).
+- **Aportación:** primer benchmark de segmentación de maleza bajo la copa de cítricos y análisis de cómo la iluminación afecta el desempeño.
+- **Revista objetivo:** *Smart Agricultural Technology* o *Computers and Electronics in Agriculture*.
+
+### Artículo 3. Sistema de mapeo
 
 *Mapeo de la cobertura de maleza bajo la copa del naranjo mediante visión estéreo embebida*
 
@@ -127,17 +139,17 @@ ZED 2i ──► segmentación por píxel ──► puntos 3D de la maleza ─�
 - **Aportación:** método de fusión, validación con verdad de campo, análisis de sensibilidad y funcionamiento embebido en tiempo real.
 - **Revista objetivo:** *Computers and Electronics in Agriculture* o *Precision Agriculture*.
 
-### Artículo 3. Ahorro de herbicida
+### Artículo 4. Ahorro de herbicida
 
 *Estimación del ahorro de herbicida con aspersión selectiva guiada por mapas de maleza en naranjo*
 
 - **Pregunta:** ¿cuánto herbicida se ahorra respecto a rociar toda la banda, y cuánta maleza queda sin tratar?
-- **Métodos:** simulador de aspersor por secciones sobre los mapas del artículo 2; se varían el umbral de cobertura, el ancho de sección y la velocidad.
+- **Métodos:** simulador de aspersor por secciones sobre los mapas del artículo 3; se varían el umbral de cobertura, el ancho de sección y la velocidad.
 - **Métricas:** porcentaje de área rociada, litros y costo por hectárea, porcentaje de maleza no tratada (contra verdad de campo), curva de ahorro contra maleza omitida.
 - **Aportación:** cuantifica el beneficio agronómico y económico del mapa y da recomendaciones de diseño para un aspersor selectivo.
 - **Revista objetivo:** *Precision Agriculture*, *Crop Protection* o *Smart Agricultural Technology*.
 
-Los tres artículos se encadenan: el dataset del 1 entrena los modelos del 2, y los mapas del 2 alimentan la simulación del 3.
+Los cuatro artículos se encadenan: el dataset del 1 se usa para comparar modelos en el 2, el mejor modelo del 2 genera los mapas del 3, y esos mapas alimentan la simulación del 4.
 
 ## 10. Cronograma (24 meses)
 
@@ -145,10 +157,11 @@ Los tres artículos se encadenan: el dataset del 1 entrena los modelos del 2, y 
 |---|---|---|
 | 1–3 | Acceso a huertas, protocolo de captura, prueba piloto | Viabilidad confirmada |
 | 2–8 | Capturas en 2 temporadas, etiquetado, entrenamiento de modelos | Dataset y benchmark |
-| 8–10 | Redacción y envío | **Artículo 1** |
-| 8–14 | Mapeo, fusión, campañas de validación con cuadrantes | Mapas validados |
-| 14–18 | Implementación en Jetson Thor, análisis de sensibilidad, redacción | **Artículo 2** |
-| 16–22 | Datos de aplicación del productor, simulador de aspersión, redacción | **Artículo 3** |
+| 8–10 | Redacción y envío del artículo de datos | **Artículo 1** |
+| 8–11 | Redacción y envío de la comparación de segmentadores | **Artículo 2** |
+| 9–14 | Mapeo, fusión, campañas de validación con cuadrantes | Mapas validados |
+| 14–18 | Implementación en Jetson Thor, análisis de sensibilidad, redacción | **Artículo 3** |
+| 16–22 | Datos de aplicación del productor, simulador de aspersión, redacción | **Artículo 4** |
 | 22–24 | Redacción de la tesis y defensa | Tesis |
 
 ## 11. Datos que se recogen desde la primera salida
@@ -167,10 +180,10 @@ Para no repetir visitas a campo, cada salida registra:
 |---|---|
 | Acceso a huertas | Asegurar acceso por escrito en el mes 1 (UAT o productores de la zona citrícola) |
 | Condiciones de luz bajo la copa (sol y sombra) | Capturas en varias horas y condiciones; reportarlo como variable de estudio |
-| Error de profundidad a distancia | Limitar la distancia útil (2–3 m) y medir el efecto en el artículo 2 |
+| Error de profundidad a distancia | Limitar la distancia útil (2–3 m) y medir el efecto en el artículo 3 |
 | Error de posición del robot | Análisis de sensibilidad con ruido añadido; uso de GPS RTK si está disponible |
 | Temporada sin maleza suficiente | Capturar en lluvias o semanas después del último control |
-| Retraso en la captura de datos | Los artículos 1 y 2 son el núcleo; el artículo 3 usa los mismos datos sin campo adicional |
+| Retraso en la captura de datos | Los artículos 1 a 3 son el núcleo; el artículo 4 usa los mismos datos sin campo adicional |
 
 ## 13. Alternativa evaluada: sorgo con polocote
 
