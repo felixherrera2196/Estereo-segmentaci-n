@@ -1,6 +1,8 @@
 # Estéreo-segmentación con la ZED 2i — prueba rápida
 
 > 📄 **Plan de la tesis:** [PLAN_DE_TESIS.md](PLAN_DE_TESIS.md)
+>
+> 📚 **Guía de lectura (naranjos y maleza):** [GUIA_DE_LECTURA.md](GUIA_DE_LECTURA.md)
 
 La prueba más sencilla posible de la idea de la tesis, usando **solo la laptop y la ZED 2i en el laboratorio**:
 
